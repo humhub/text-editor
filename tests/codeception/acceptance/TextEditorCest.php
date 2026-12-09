@@ -40,7 +40,8 @@ class TextEditorCest
         $I->click('Submit');
 
         $I->waitForText('Post with test text file.', 10, '.wall-entry');
-        $I->waitForText('Test file name.tst', 10, '.wall-entry .file-row-name');
+        // The name is a flex row of head and extension, so its rendered text has a line break between them
+        $I->waitForElementVisible('//*[contains(@class, "wall-entry")]//a[contains(@class, "file-row-name")][normalize-space(.) = "Test file name.tst"]', 10);
         $I->see('(12 B)', '.wall-entry .file-row-meta');
         $I->click('Test file name.tst');
         $I->waitForText('Open file');
