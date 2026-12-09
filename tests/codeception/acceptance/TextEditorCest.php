@@ -40,7 +40,8 @@ class TextEditorCest
         $I->click('Submit');
 
         $I->waitForText('Post with test text file.', 10, '.wall-entry');
-        $I->see('Test file name.tst - 12 B', '.wall-entry .file-preview-content');
+        $I->waitForText('Test file name.tst', 10, '.wall-entry .file-row-name');
+        $I->see('(12 B)', '.wall-entry .file-row-meta');
         $I->click('Test file name.tst');
         $I->waitForText('Open file');
         $I->click('View');
